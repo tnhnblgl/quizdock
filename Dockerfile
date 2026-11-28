@@ -78,7 +78,8 @@ COPY --from=build /out/samples ./samples
 COPY --from=build --chown=65532:65532 /data/media /data/media
 COPY --from=build --chown=65532:65532 /data/store /data/store
 # Admin CLI as a plain command: `docker compose exec quizdock qd <cmd>`.
-COPY --chmod=755 docker/qd /usr/local/bin/qd
+COPY docker/qd /usr/local/bin/qd
+RUN chmod 755 /usr/local/bin/qd
 # Déjà l'uid du tag :nonroot — rendu explicite (scanners, lecteurs).
 USER 65532:65532
 EXPOSE 3000
