@@ -67,4 +67,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
   CMD ["node", "-e", "fetch(`http://127.0.0.1:${process.env.PORT || 3000}/health/ready`).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
 
-CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && exec node dist/main.js"]
+CMD ["sh", "-c", "case \"$DATABASE_URL\" in *\\?*) export DATABASE_URL=\"${DATABASE_URL}&sslmode=require\";; *) export DATABASE_URL=\"${DATABASE_URL}?sslmode=require\";; esac && ./node_modules/.bin/prisma migrate deploy && exec node dist/main.js"]
